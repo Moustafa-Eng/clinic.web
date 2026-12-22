@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Alert } from '@shared/ui/alert/alert';
 import { EmptyState } from '@shared/ui/empty-state/empty-state';
 import { PageHeader } from '@shared/ui/page-header/page-header';
@@ -9,7 +9,7 @@ import { PatientApiService } from '../../services/patient-api.service';
 
 @Component({
   selector: 'app-patient-list-page',
-  imports: [PageHeader, PatientCard, EmptyState, Alert],
+  imports: [PageHeader, PatientCard, EmptyState, Alert, RouterLink],
   templateUrl: './patient-list.page.html',
   styleUrl: './patient-list.page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
