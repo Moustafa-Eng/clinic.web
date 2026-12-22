@@ -1,0 +1,18 @@
+td {
+  vertical-align: middle;
+}
+
+.medication {
+  font-weight: 600;
+}
+
+.date {
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.action {
+  width: 1%;
+  white-space: nowrap;
+}

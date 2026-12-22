@@ -1,59 +1,48 @@
-# ClinicWeb
+# ClinicDemo — Front-end (Angular)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.7.
+واجهة الويب لتطبيق العيادة: تسجيل دخول الدكتور، إدارة المرضى، وكتابة وطباعة الروشتات.
+بتتكلم مع الـAPI بتاع `ClinicDemo.Api`.
 
-## Development server
+- **Angular 20.3** — standalone components، signals، zoneless change detection
+- **Clean / feature-based architecture**: `core` / `shared` / `features` / `layout`
+- **Strict TypeScript** + typed reactive forms + lazy routes
 
-To start a local development server, run:
-
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## التشغيل
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+بيشتغل على <http://localhost:4200> — البورت ده مقصود، لأن الـCORS في الـAPI بيسمح بيه بالتحديد.
 
 ```bash
-ng generate --help
+npm run build   # dist/clinic-web/browser  (SPA ساكن، مفيش SSR)
 ```
 
-## Building
+## عنوان الـAPI
 
-To build the project run:
+| الملف | بيستخدم إمتى | apiUrl |
+| --- | --- | --- |
+| `src/environments/environment.development.ts` | `ng serve` | `http://localhost:7000/api` |
+| `src/environments/environment.ts` | `ng build` | `https://clinicdemo.tryasp.net/api` |
 
-```bash
-ng build
+التبديل بيحصل عن طريق `fileReplacements` في `angular.json`، مش بكود.
+
+## الهيكل باختصار
+
+```text
+src/app/
+  core/       الجلسة + الـinterceptor + الـguards   (singletons)
+  shared/     components عرض بس                     (مفيش HTTP)
+  features/   auth (login) · patients (list/detail/form)
+  layout/     shell + header
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+القاعدة: `features` تنادي `core` و `shared`، والعكس ممنوع. مفيش `HttpClient` جوه أي component.
 
-## Running unit tests
+التفاصيل الكاملة والسبب ورا كل قرار: **[docs/FRONTEND-ARCHITECTURE.md](docs/FRONTEND-ARCHITECTURE.md)**
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## حساب تجريبي
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+بيانات الدخول بتتظبط من الـbackend؛ الحساب اللي مستخدم في الديمو اللايف هو `dr.ahmed`.

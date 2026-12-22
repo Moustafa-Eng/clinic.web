@@ -1,0 +1,16 @@
+<tr>
+  <td class="medication">{{ prescription().medication }}</td>
+  <td>{{ prescription().dose || '—' }}</td>
+  <td>{{ prescription().notes || '—' }}</td>
+  <td class="date">{{ prescription().createdAt | date: 'yyyy-MM-dd' }}</td>
+  <td class="action">
+    <button
+      type="button"
+      class="btn btn-ghost btn-sm"
+      [disabled]="printing()"
+      (click)="print.emit(prescription())"
+    >
+      {{ printing() ? 'بيتم التحضير...' : 'طباعة' }}
+    </button>
+  </td>
+</tr>

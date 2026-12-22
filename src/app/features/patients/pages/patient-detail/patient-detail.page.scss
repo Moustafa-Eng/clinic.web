@@ -1,0 +1,38 @@
+app-alert {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.summary,
+.prescriptions,
+.new-prescription {
+  padding: 20px;
+}
+
+h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+dt {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 16px;
+}

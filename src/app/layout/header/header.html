@@ -1,0 +1,14 @@
+<header class="header">
+  <div class="inner">
+    <a class="brand" routerLink="/patients">
+      <span class="dot"></span>
+      ClinicDemo
+    </a>
+    <div class="side">
+      @if (doctorName()) {
+        <span class="doctor">{{ doctorName() }}</span>
+      }
+      <button type="button" class="btn btn-ghost btn-sm" (click)="logout.emit()">خروج</button>
+    </div>
+  </div>
+</header>

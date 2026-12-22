@@ -1,0 +1,15 @@
+.alert {
+  padding: 10px 14px;
+  border: 1px solid #fecdca;
+  border-radius: 10px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.alert.info {
+  border-color: #b9e6ee;
+  background: var(--brand-soft);
+  color: var(--brand-dark);
+}

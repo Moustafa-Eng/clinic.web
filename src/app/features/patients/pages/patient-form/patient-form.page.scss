@@ -1,0 +1,15 @@
+app-alert {
+  display: block;
+  margin-bottom: 12px;
+}
+
+.form {
+  padding: 20px;
+  max-width: 720px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0 16px;
+}

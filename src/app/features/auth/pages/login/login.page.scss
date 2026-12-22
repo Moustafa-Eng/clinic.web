@@ -1,0 +1,44 @@
+.login {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px 16px;
+}
+
+.panel {
+  width: 100%;
+  max-width: 400px;
+  padding: 28px 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+h1 {
+  font-size: 22px;
+  margin-top: 14px;
+}
+
+.intro {
+  margin: 6px 0 18px;
+  font-size: 14px;
+}
+
+.submit {
+  width: 100%;
+  margin-top: 6px;
+}

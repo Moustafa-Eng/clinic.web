@@ -1,0 +1,27 @@
+<app-page-header title="المرضى" [subtitle]="patients().length + ' مريض مسجل على حسابك'">
+  <a class="btn btn-primary" routerLink="/patients/new">+ مريض جديد</a>
+</app-page-header>
+
+<app-alert [message]="error()" />
+
+@if (loading()) {
+  <p class="muted">بيتم تحميل المرضى...</p>
+} @else if (patients().length === 0) {
+  <app-empty-state
+    message="مفيش مرضى على حسابك لسه."
+    hint="ابدأ بإضافة أول مريض، وبعدها تقدر تسجّل روشتة وتطبعها."
+  >
+    <a class="btn btn-primary" routerLink="/patients/new">إضافة مريض</a>
+  </app-empty-state>
+} @else {
+  <div class="grid-cards">
+    @for (patient of patients(); track patient.id) {
+      <app-patient-card
+        [patient]="patient"
+        (open)="open($event)"
+        (edit)="edit($event)"
+        (remove)="remove($event)"
+      />
+    }
+  </div>
+}

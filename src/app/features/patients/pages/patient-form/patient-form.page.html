@@ -1,0 +1,57 @@
+<app-page-header
+  [title]="isEdit() ? 'تعديل بيانات المريض' : 'مريض جديد'"
+  [subtitle]="isEdit() ? 'التعديل بيحفظ فوق البيانات القديمة' : 'الاسم مطلوب، والباقي اختياري'"
+>
+  <a class="btn btn-ghost" routerLink="/patients">إلغاء</a>
+</app-page-header>
+
+<app-alert [message]="error()" />
+
+@if (loading()) {
+  <p class="muted">بيتم تحميل البيانات...</p>
+} @else {
+  <form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="field">
+      <label for="name">اسم المريض</label>
+      <input id="name" class="input" type="text" formControlName="name" />
+      @if (form.controls.name.touched && form.controls.name.hasError('required')) {
+        <span class="error-text">اسم المريض مطلوب.</span>
+      }
+      @if (form.controls.name.touched && form.controls.name.hasError('maxlength')) {
+        <span class="error-text">الاسم أطول من الحد المسموح.</span>
+      }
+    </div>
+
+    <div class="two">
+      <div class="field">
+        <label for="age">السن</label>
+        <input id="age" class="input" type="number" min="0" max="130" formControlName="age" />
+        @if (form.controls.age.touched && (form.controls.age.hasError('min') || form.controls.age.hasError('max'))) {
+          <span class="error-text">السن لازم يكون بين 0 و 130.</span>
+        }
+      </div>
+
+      <div class="field">
+        <label for="address">العنوان</label>
+        <input id="address" class="input" type="text" formControlName="address" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="complaint">الشكوى</label>
+      <textarea id="complaint" class="textarea" formControlName="complaint"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="diagnosis">التشخيص</label>
+      <textarea id="diagnosis" class="textarea" formControlName="diagnosis"></textarea>
+    </div>
+
+    <div class="row">
+      <button type="submit" class="btn btn-primary" [disabled]="saving()">
+        {{ saving() ? 'بيتم الحفظ...' : 'حفظ' }}
+      </button>
+      <a class="btn btn-ghost" routerLink="/patients">إلغاء</a>
+    </div>
+  </form>
+}

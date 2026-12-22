@@ -1,0 +1,7 @@
+<div class="empty card">
+  <p class="message">{{ message() }}</p>
+  @if (hint()) {
+    <p class="hint muted">{{ hint() }}</p>
+  }
+  <ng-content />
+</div>

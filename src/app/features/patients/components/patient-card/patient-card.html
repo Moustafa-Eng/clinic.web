@@ -1,0 +1,22 @@
+<article class="patient-card card">
+  <header>
+    <h2>{{ patient().name }}</h2>
+    <span class="badge">{{ patient().age !== null ? patient().age + ' سنة' : 'السن غير محدد' }}</span>
+  </header>
+
+  @if (patient().diagnosis) {
+    <p class="line"><span class="label">التشخيص:</span> {{ patient().diagnosis }}</p>
+  }
+  @if (patient().complaint) {
+    <p class="line"><span class="label">الشكوى:</span> {{ patient().complaint }}</p>
+  }
+  @if (!patient().diagnosis && !patient().complaint) {
+    <p class="line muted">مفيش تشخيص أو شكوى مسجلة.</p>
+  }
+
+  <footer>
+    <button type="button" class="btn btn-primary btn-sm" (click)="open.emit(patient())">فتح الملف</button>
+    <button type="button" class="btn btn-ghost btn-sm" (click)="edit.emit(patient())">تعديل</button>
+    <button type="button" class="btn btn-danger btn-sm" (click)="remove.emit(patient())">حذف</button>
+  </footer>
+</article>

@@ -1,0 +1,81 @@
+<app-page-header title="ملف المريض" subtitle="بيانات المريض وروشتاته">
+  <a class="btn btn-ghost" routerLink="/patients">رجوع للقائمة</a>
+  @if (patient(); as current) {
+    <a class="btn btn-ghost" [routerLink]="['/patients', current.id, 'edit']">تعديل البيانات</a>
+  }
+</app-page-header>
+
+<app-alert [message]="error()" />
+
+@if (loading()) {
+  <p class="muted">بيتم تحميل الملف...</p>
+} @else if (patient(); as current) {
+  <div class="stack">
+    <section class="card summary">
+      <h2>{{ current.name }}</h2>
+      <dl>
+        <div><dt>السن</dt><dd>{{ current.age !== null ? current.age + ' سنة' : '—' }}</dd></div>
+        <div><dt>العنوان</dt><dd>{{ current.address || '—' }}</dd></div>
+        <div><dt>الشكوى</dt><dd>{{ current.complaint || '—' }}</dd></div>
+        <div><dt>التشخيص</dt><dd>{{ current.diagnosis || '—' }}</dd></div>
+      </dl>
+    </section>
+
+    <section class="card prescriptions">
+      <h2>الروشتات ({{ current.prescriptions.length }})</h2>
+
+      @if (current.prescriptions.length === 0) {
+        <app-empty-state message="مفيش روشتات لهذا المريض." hint="سجّل أول روشتة من الفورم اللي تحت." />
+      } @else {
+        <table class="table">
+          <thead>
+            <tr>
+              <th>الدواء</th>
+              <th>الجرعة</th>
+              <th>ملاحظات</th>
+              <th>التاريخ</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (prescription of current.prescriptions; track prescription.id) {
+              <app-prescription-row
+                [prescription]="prescription"
+                [printing]="printingId() === prescription.id"
+                (print)="print($event)"
+              />
+            }
+          </tbody>
+        </table>
+      }
+    </section>
+
+    <section class="card new-prescription">
+      <h2>روشتة جديدة</h2>
+      <form [formGroup]="prescriptionForm" (ngSubmit)="addPrescription()" novalidate>
+        <div class="field">
+          <label for="medication">الدواء</label>
+          <input id="medication" class="input" type="text" formControlName="medication" />
+          @if (prescriptionForm.controls.medication.touched && prescriptionForm.controls.medication.hasError('required')) {
+            <span class="error-text">اسم الدواء مطلوب.</span>
+          }
+        </div>
+
+        <div class="two">
+          <div class="field">
+            <label for="dose">الجرعة</label>
+            <input id="dose" class="input" type="text" formControlName="dose" placeholder="مثال: قرص كل 8 ساعات" />
+          </div>
+          <div class="field">
+            <label for="notes">ملاحظات</label>
+            <input id="notes" class="input" type="text" formControlName="notes" />
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary" [disabled]="savingPrescription()">
+          {{ savingPrescription() ? 'بيتم الحفظ...' : 'حفظ الروشتة' }}
+        </button>
+      </form>
+    </section>
+  </div>
+}

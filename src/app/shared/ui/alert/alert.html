@@ -1,0 +1,5 @@
+@if (message()) {
+  <div class="alert" [class.info]="variant() === 'info'" role="alert">
+    {{ message() }}
+  </div>
+}
