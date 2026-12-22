@@ -1,11 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from '@core/guards/auth.guard';
 
-/**
- * Top-level routing: two lazy boundaries.
- * - /login        → features/auth (no shell, no token)
- * - everything else → layout/shell (guarded) → features/patients
- */
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'patients' },
   {

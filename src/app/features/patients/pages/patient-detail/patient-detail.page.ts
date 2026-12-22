@@ -23,7 +23,6 @@ export class PatientDetailPage implements OnInit {
   private readonly prescriptionsApi = inject(PrescriptionApiService);
   private readonly formBuilder = inject(NonNullableFormBuilder);
 
-  /** راوت :id — بيتحول لـinput عن طريق withComponentInputBinding. */
   readonly id = input.required<string>();
 
   readonly patient = signal<PatientDetails | null>(null);
@@ -85,7 +84,7 @@ export class PatientDetailPage implements OnInit {
         next: () => {
           this.savingPrescription.set(false);
           this.prescriptionForm.reset();
-          this.load(); // بنعيد القراءة من السيرفر عشان الترتيب والتواريخ تيجي منه.
+          this.load();
         },
         error: () => {
           this.savingPrescription.set(false);
@@ -94,32 +93,23 @@ export class PatientDetailPage implements OnInit {
       });
   }
 
-  /**
-   * الطباعة: بنفتح التاب الأول (في نفس لحظة الكليك عشان البلوكر ميمنعوش)،
-   * بعدين بنجيب الـHTML بالتوكن وبنوجّه التاب على blob URL.
-   * لو استنينا الرد وبعدين عملنا window.open، المتصفح بيعتبره popup وبيبلوكه.
-   */
   print(prescription: PatientPrescription): void {
     if (this.printingId() !== null) {
       return;
     }
-
     const tab = window.open('', '_blank');
     if (!tab) {
       this.error.set('المتصفح منع فتح نافذة الطباعة. اسمح بالنوافذ المنبثقة وجرّب تاني.');
       return;
     }
-
     this.printingId.set(prescription.id);
     this.error.set(null);
-
     this.prescriptionsApi.printHtml(prescription.id).subscribe({
       next: (html) => {
         const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         tab.location.href = url;
         this.printingId.set(null);
-        // بنسترجع الـURL بعد ما التاب ياخده؛ لو استرجعناه فوراً الطباعة بتفشل.
         setTimeout(() => URL.revokeObjectURL(url), 60_000);
       },
       error: () => {

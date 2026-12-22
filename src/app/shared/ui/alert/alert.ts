@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
-/** شريط رسالة. بيظهر بس لما يكون فيه كلام، عشان الصفحات متبقاش مليانة صناديق فاضية. */
 @Component({
   selector: 'app-alert',
   templateUrl: './alert.html',

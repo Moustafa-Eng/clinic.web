@@ -19,7 +19,6 @@ export class LoginPage {
   private readonly session = inject(SessionService);
   private readonly router = inject(Router);
 
-  /** جاي من الـquery string (?returnUrl=...) عن طريق withComponentInputBinding. */
   readonly returnUrl = input<string>('/patients');
 
   readonly submitting = signal(false);

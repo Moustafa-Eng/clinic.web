@@ -1,7 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-/** هيدر بسيط: اسم النظام، اسم الدكتور، وزرار الخروج. بياخد البيانات كـinputs. */
 @Component({
   selector: 'app-header',
   imports: [RouterLink],

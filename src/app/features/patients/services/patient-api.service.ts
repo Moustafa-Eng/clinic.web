@@ -4,7 +4,6 @@ import { Observable } from 'rxjs';
 import { environment } from '@env/environment';
 import { Patient, PatientDetails, SavePatientRequest } from '../models/patient.model';
 
-/** كل نداءات /patients. مفيش state: الصفحات هي اللي بتحتفظ بالبيانات في signals. */
 @Injectable({ providedIn: 'root' })
 export class PatientApiService {
   private readonly http = inject(HttpClient);
